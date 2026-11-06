@@ -1,5 +1,9 @@
+
+***
 # utilChngShpmtLeg04 
 ## Purpose and scope
+
+***
 
 `UtilChngShpmtLeg04` is the primary **MODIFY Non-SSM** engine. It owns `CHNG_LOGIC_PARM` values `2`, `3` and `4` — the three reasons WebMethods (`chngActionRoutineLegacyMSG` → `utilChngShpmtLeg04`) distinguished a shipment change: shipping-mode flip, shipment taken off the load, and a normal field update. For every `CHNG_LOGIC_PARM`/`LOAD_STAT` combination it owns, it decides which BYDM REST operations to call and in what order, then almost always ends by delegating the actual "re-rate / re-plan / re-appointment" work to the shared utility `UtilShpmtChngLoadRateAsync` (the Azure equivalent of `utilShpmtChngLoadRate` → `utilShpmtOrdUpdateSetAptTSP` → `processShipmentOrderUpdate`).
 
@@ -149,6 +153,11 @@ Most Leg04 branches never call BYDM directly — they call into the shared `Util
 
 
 
+***
+
+
+> 
+
 
 # utilChngShpmtLeg05
 
@@ -212,3 +221,5 @@ The facade is thin. It accepts any JSON object, reads addActionRoutineLegacyMSGI
 # utilChngShpmtLegTrip
 
 
+
+***
